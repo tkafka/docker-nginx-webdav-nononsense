@@ -77,7 +77,7 @@ if ! grep -qiE 'not found|manifest unknown|name unknown' "$work/existing-image";
     cat "$work/existing-image" >&2
     exit 1
 fi
-candidate="$image:check-$release-$"
+candidate="$image:check-$release-$$"
 docker buildx build --pull --no-cache --platform linux/amd64 --load -t "$candidate" "$work/source"
 docker run --rm --platform linux/amd64 --entrypoint nginx "$candidate" -v 2>&1 | grep -F "nginx/$nginx_version"
 container=$(docker run -d --rm --platform linux/amd64 -p 127.0.0.1::80 \
